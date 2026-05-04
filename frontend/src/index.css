@@ -1,0 +1,134 @@
+/* ── Design System ────────────────────────────────────────────────────────── */
+:root {
+  --bg:      #0e0d0b;
+  --surf:    #141310;
+  --card:    #1a1916;
+  --border:  #2a2925;
+  --border2: #1e1d1a;
+  --accent:  #c9973a;
+  --green:   #5a9e6a;
+  --red:     #b95f55;
+  --dim:     #3a3830;
+  --t1:      #f0ede6;
+  --t2:      #7a7570;
+  --t3:      #4a4845;
+  --t4:      #2d2c28;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  /* Subtle warm dot grid texture */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--t1);
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 3px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: #2d2c28; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3830; }
+
+/* ── Keyframe Animations ──────────────────────────────────────────────────── */
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes flashGreen {
+  from { background: rgba(90,158,106,0.22); }
+  to   { background: transparent; }
+}
+
+@keyframes flashRed {
+  from { background: rgba(185,95,85,0.22); }
+  to   { background: transparent; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(110%); }
+}
+
+/* ── Utility Classes ──────────────────────────────────────────────────────── */
+.flash-up  { animation: flashGreen 0.5s ease-out forwards; }
+.flash-dn  { animation: flashRed   0.5s ease-out forwards; }
+.blink     { animation: pulse 2s ease-in-out infinite; }
+.fade-up   { animation: fadeUp 0.3s ease-out forwards; }
+.slide-in  { animation: slideInRight 0.35s cubic-bezier(0.22,1,0.36,1) forwards; }
+.slide-out { animation: slideOutRight 0.3s ease-in forwards; }
+
+/* ── Label caps utility ───────────────────────────────────────────────────── */
+.label-caps {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+
+/* ── Recharts overrides ───────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper { outline: none !important; }
+.recharts-surface { overflow: visible; }
+
+/* ── Mobile responsive (< 768px) ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Alerts page: 2-column → 1-column */
+  .alerts-grid   { grid-template-columns: 1fr !important; }
+
+  /* Screener: table shows minimal columns */
+  .screener-table th:nth-child(n+4),
+  .screener-table td:nth-child(n+4) { display: none; }
+
+  /* News: hide market movers sidebar */
+  .news-sidebar  { display: none !important; }
+  .news-main     { width: 100% !important; }
+
+  /* Tables: enable horizontal scroll */
+  .table-scroll  { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Settings: stack layout */
+  .settings-layout { flex-direction: column !important; }
+  .settings-nav    { width: 100% !important; flex-direction: row !important; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  /* News: hide card thumbnails */
+  .news-card-thumb { display: none !important; }
+
+  /* Screener: filters accordion collapsed by default */
+  .screener-filters { display: none; }
+  .screener-filters.open { display: block; }
+}

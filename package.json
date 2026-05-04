@@ -1,0 +1,17 @@
+{
+  "name": "trading-dashboard",
+  "version": "1.0.0",
+  "description": "Real-Time Financial Trading Dashboard — monorepo root",
+  "private": true,
+  "scripts": {
+    "dev":            "concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND,ML\" --prefix-colors \"yellow,cyan,magenta\" \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev:ml\"",
+    "dev:backend":    "npm run dev  --prefix backend",
+    "dev:frontend":   "npm run dev  --prefix frontend",
+    "dev:ml":         "cd ml-service && python -m uvicorn app:app --reload --port 8000",
+    "start":          "concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND,ML\" --prefix-colors \"yellow,cyan,magenta\" \"npm run start --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev:ml\"",
+    "install:all":    "npm install --prefix backend && npm install --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

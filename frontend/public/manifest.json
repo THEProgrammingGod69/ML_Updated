@@ -1,0 +1,13 @@
+{
+  "name": "TradeNova",
+  "short_name": "TradeNova",
+  "description": "Real-time financial trading dashboard",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0e0d0b",
+  "theme_color": "#c9973a",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
